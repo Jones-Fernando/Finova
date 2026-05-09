@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Despesas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='despesas.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Minhas Despesas</h1>
+        <a class="btn-add" href="/adicionar_despesa">+ Nova Despesa</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Valor</th>
+                    <th>Categoria</th>
+                    <th>Data</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for despesa in despesas %}
+                <tr>
+                    <td>{{ despesa.nome }}</td>
+                    <td>R$ {{ '%.2f'|format(despesa.valor) }}</td>
+                    <td>{{ despesa.categoria }}</td>
+                    <td>{{ despesa.data }}</td>
+                    <td>
+                        <a class="link" href="/editar_despesa/{{ despesa.id }}">Editar</a>
+                        <form action="/deletar_despesa/{{ despesa.id }}" method="post" class="inline-form">
+                            <button type="submit">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">Nenhuma despesa encontrada.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p><a href="/dashboard">Voltar ao Dashboard</a></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='recuperar.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Recuperar Senha</h1>
+        {% if erro %}
+        <div class="erro">{{ erro }}</div>
+        {% endif %}
+        {% if mensagem %}
+        <div class="sucesso">{{ mensagem }}</div>
+        {% endif %}
+        <form action="/recuperar" method="post">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required value="{{ request.form.email }}">
+            
+            <button type="submit">Enviar</button>
+        </form>
+        <p>Lembrou a senha? <a href="/login">Login</a></p>
+    </div>
+</body>
+</html>

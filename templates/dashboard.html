@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Controle de Gastos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Bem-vindo, {{ nome }}!</h1>
+            <a href="/logout">Sair</a>
+        </header>
+        
+        <div class="dashboard">
+            <div class="card">
+                <h2>Total do Mês</h2>
+                <p id="total-mes">R$ {{ '%.2f'|format(total_mes) }}</p>
+            </div>
+            
+            <div class="card">
+                <h2>Últimas Despesas</h2>
+                <ul id="ultimas-despesas">
+                    {% if ultimas_despesas %}
+                        {% for despesa in ultimas_despesas %}
+                        <li>{{ despesa.nome }}: R$ {{ '%.2f'|format(despesa.valor) }} ({{ despesa.categoria }})</li>
+                        {% endfor %}
+                    {% else %}
+                        <li>Nenhuma despesa cadastrada.</li>
+                    {% endif %}
+                </ul>
+            </div>
+            
+            <div class="actions">
+                <a href="/adicionar_despesa" class="btn">Adicionar Despesa</a>
+                <a href="/ver_despesas" class="btn">Ver Todas</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

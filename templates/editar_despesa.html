@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Despesa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='despesas.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Editar Despesa</h1>
+        {% if erro %}
+        <div class="erro">{{ erro }}</div>
+        {% endif %}
+        <form action="/editar_despesa/{{ despesa.id }}" method="post">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required value="{{ request.form.nome or despesa.nome }}">
+
+            <label for="valor">Valor:</label>
+            <input type="number" step="0.01" id="valor" name="valor" required value="{{ request.form.valor or despesa.valor }}">
+
+            <label for="categoria">Categoria:</label>
+            <input type="text" id="categoria" name="categoria" required value="{{ request.form.categoria or despesa.categoria }}">
+
+            <label for="data">Data:</label>
+            <input type="date" id="data" name="data" required value="{{ request.form.data or despesa.data }}">
+
+            <button type="submit">Atualizar</button>
+        </form>
+        <p><a href="/ver_despesas">Voltar para lista</a></p>
+    </div>
+</body>
+</html>
